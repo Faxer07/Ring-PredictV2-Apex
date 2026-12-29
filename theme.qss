@@ -1,0 +1,83 @@
+/* Ring_PredictV2 theme: black, red and white.
+
+   These colors are the only ones the app uses. Every screen, the map and the overlay read them from here, so
+   changing one changes it everywhere. Write each as #RRGGBB.
+
+   Red means "press this", "this is selected" or "it ends here". Everything around it is black, gray or white.
+   Keep text at least 4.5 to 1 against what it sits on: tests/tst_theme.cpp computes every pairing.
+   To try other colors without rebuilding, edit resources/stylesheets/theme.qss beside the program. A color that is
+   left out or written wrongly keeps the value built into the program.
+
+   @background:      #000000;    windows, pages, the overlay
+   @surface:         #121212;    cards: what stands together on a page
+   @raised:          #1F1F1F;    a button, field or list on them
+   @raised-hover:    #2E2E2E;    the same under the pointer
+   @line:            #2A2A2A;    hairlines around cards and between rows
+   @outline:         #616161;    the line around what can be pressed or filled in
+   @accent:          #FF0000;    red marks: lines, bars, rings, the map's shading, the open page
+   @accent-fill:     #EB0000;    red areas with white text: main buttons, the selected card and map, badges
+   @accent-hover:    #C80000;    the same under the pointer
+   @accent-inactive: #800000;    the same switched off, and the part of a meter that is not filled
+   @text:            #FFFFFF;    what you read
+   @text-secondary:  #A8A8A8;    small print
+   @on-accent:       #FFFFFF;    text on red
+*/
+
+QWidget {
+    color: @text;
+    selection-background-color: @accent-fill;
+    selection-color: @on-accent;
+}
+QLabel { background: transparent; }
+QLabel[tone="secondary"] { color: @text-secondary; }
+
+/* the system has fonts of its own for these and hands them out again whenever its settings change */
+QMenu, QToolTip, QMessageBox { font-family: "Barlow"; font-size: 15px; }
+QMessageBox { background-color: @surface; }
+
+QToolTip {
+    background-color: @raised;
+    color: @text;
+    border: 1px solid @outline;
+    padding: 6px 8px;
+}
+
+QScrollArea { border: none; background: transparent; }
+QScrollBar:vertical { background: transparent; width: 12px; margin: 0; border: none; }
+QScrollBar:horizontal { background: transparent; height: 12px; margin: 0; border: none; }
+QScrollBar::handle:vertical { background: @raised-hover; min-height: 40px; margin: 2px 3px; border-radius: 3px; }
+QScrollBar::handle:horizontal { background: @raised-hover; min-width: 40px; margin: 3px 2px; border-radius: 3px; }
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover { background: @outline; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: none; background: none; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+
+/* the list a drop-down opens */
+QComboBox QAbstractItemView {
+    background-color: @raised;
+    color: @text;
+    border: 1px solid @outline;
+    outline: none;
+    selection-background-color: @accent-fill;
+    selection-color: @on-accent;
+}
+QComboBox QAbstractItemView::item { min-height: 30px; padding: 0 12px; }
+
+QMenu { background-color: @raised; color: @text; border: 1px solid @outline; padding: 4px; }
+QMenu::item { padding: 8px 18px; background: transparent; }
+QMenu::item:selected { background-color: @accent-fill; color: @on-accent; }
+QMenu::item:disabled { color: @text-secondary; }
+QMenu::separator { height: 1px; background: @line; margin: 4px 0; }
+
+/* buttons the app does not draw itself (message boxes) */
+QPushButton {
+    background-color: @raised;
+    color: @text;
+    border: 1px solid @outline;
+    border-radius: 6px;
+    padding: 8px 16px;
+    min-width: 72px;
+}
+QPushButton:hover { background-color: @raised-hover; }
+QPushButton:default { background-color: @accent-fill; color: @on-accent; border-color: @accent-fill; }
+QPushButton:default:hover { background-color: @accent-hover; border-color: @accent-hover; }
+QPushButton:disabled { border-color: @line; color: @text-secondary; }
